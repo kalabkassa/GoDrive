@@ -44,7 +44,7 @@ document.getElementById('nextPage').addEventListener('click', () => {
         return;
     }
 
-    fetch("https://godriveet.com/send-email", {
+    fetch("https://godriveethiopia.com/send-email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
