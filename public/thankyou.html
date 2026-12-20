@@ -1,85 +1,419 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/styles/thankyou.css" />
-    <link rel="stylesheet" href="/styles/style.css" />
-    <link rel="stylesheet" href="/styles/styles.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Inria+Serif:wght@400;700&family=Work+Sans:wght@400;500;600;700&family=Adamina:wght@400&family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A192F">
+  <title>Booking Confirmed | GO Drive Car Rent</title>
+
+  <link rel="stylesheet" href="/styles/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    .ty-page {
+      background: #F4F6F9;
+      padding-bottom: 96px;
+      min-height: 75vh;
+    }
+
+    .ty-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Dark Hero (matches .showroom-hero & .bk-hero) */
+    .ty-hero {
+      background: radial-gradient(circle at 85% 20%, rgba(250, 204, 21, 0.14), transparent 40%),
+                  linear-gradient(135deg, #071224 0%, #0A192F 60%, #102544 100%);
+      color: #FFFFFF;
+      padding: 48px 0 88px;
+    }
+
+    .bk-steps {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .bk-step {
+      color: #94A3B8;
+    }
+
+    .bk-step--done {
+      color: #E2E8F0;
+    }
+
+    .bk-step--active {
+      color: #0A192F;
+      background: #FACC15;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .bk-step-sep {
+      color: #475569;
+    }
+
+    .ty-hero__eyebrow {
+      margin: 0 0 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FACC15;
+    }
+
+    .ty-hero__title {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+
+    .ty-hero__sub {
+      margin: 10px 0 0;
+      max-width: 600px;
+      color: #CBD5E1;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    /* Overlapping Card */
+    .ty-card {
+      margin-top: -44px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 20px 44px -20px rgba(10, 25, 47, 0.18);
+    }
+
+    .ty-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #E2E8F0;
+      margin-bottom: 24px;
+    }
+
+    .ty-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 118, 110, 0.12);
+      color: #0F766E;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .ty-ref {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #0A192F;
+      background: #FACC15;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .ty-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .ty-cell {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .ty-cell span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748B;
+      margin-bottom: 4px;
+    }
+
+    .ty-cell strong {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0A192F;
+    }
+
+    .ty-cell--highlight {
+      background: #0A192F;
+      border-color: #0A192F;
+    }
+
+    .ty-cell--highlight span {
+      color: #CBD5E1;
+    }
+
+    .ty-cell--highlight strong {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #FACC15;
+    }
+
+    .ty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .ty-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 12px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .ty-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .ty-btn--whatsapp {
+      background: #25D366;
+      color: #FFFFFF;
+    }
+
+    .ty-btn--primary {
+      background: #0A192F;
+      color: #FFFFFF;
+    }
+
+    .ty-btn--primary:hover {
+      color: #FACC15;
+    }
+
+    .ty-btn--ghost {
+      background: #F1F5F9;
+      color: #0A192F;
+      border: 1px solid #CBD5E1;
+    }
+
+    .ty-dispatch {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #E2E8F0;
+      font-size: 0.86rem;
+      color: #64748B;
+      line-height: 1.6;
+    }
+
+    .ty-dispatch strong {
+      color: #0A192F;
+    }
+
+    @media (max-width: 640px) {
+      .ty-card { padding: 22px 18px; }
+      .ty-grid { grid-template-columns: 1fr; }
+      .ty-btn { width: 100%; }
+    }
+  </style>
 </head>
-<!-- WhatsApp Chat Button -->
-<a href="https://wa.me/0911130416" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
-    <svg xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
-        <path
-            d="M476.9 161.1C435 119.1 379.2 96 319.9 96C197.5 96 97.9 195.6 97.9 318C97.9 357.1 108.1 395.3 127.5 429L96 544L213.7 513.1C246.1 530.8 282.6 540.1 319.8 540.1L319.9 540.1C442.2 540.1 544 440.5 544 318.1C544 258.8 518.8 203.1 476.9 161.1zM319.9 502.7C286.7 502.7 254.2 493.8 225.9 477L219.2 473L149.4 491.3L168 423.2L163.6 416.2C145.1 386.8 135.4 352.9 135.4 318C135.4 216.3 218.2 133.5 320 133.5C369.3 133.5 415.6 152.7 450.4 187.6C485.2 222.5 506.6 268.8 506.5 318.1C506.5 419.9 421.6 502.7 319.9 502.7zM421.1 364.5C415.6 361.7 388.3 348.3 383.2 346.5C378.1 344.6 374.4 343.7 370.7 349.3C367 354.9 356.4 367.3 353.1 371.1C349.9 374.8 346.6 375.3 341.1 372.5C308.5 356.2 287.1 343.4 265.6 306.5C259.9 296.7 271.3 297.4 281.9 276.2C283.7 272.5 282.8 269.3 281.4 266.5C280 263.7 268.9 236.4 264.3 225.3C259.8 214.5 255.2 216 251.8 215.8C248.6 215.6 244.9 215.6 241.2 215.6C237.5 215.6 231.5 217 226.4 222.5C221.3 228.1 207 241.5 207 268.8C207 296.1 226.9 322.5 229.6 326.2C232.4 329.9 268.7 385.9 324.4 410C359.6 425.2 373.4 426.5 391 423.9C401.7 422.3 423.8 410.5 428.4 397.5C433 384.5 433 373.4 431.6 371.1C430.3 368.6 426.6 367.2 421.1 364.5z" />
-    </svg>
-</a>
 
 <body>
-    <div class="thankyou">
-        <div class="thankyou__icon__container flex">
-            <img src="image/check.svg" alt="Success Icon" class="thankyou__icon" />
-        </div>
-        <p class="thankyou__title">Thank You!</p>
-        <p class="thankyou__message">Your booking has been received successfully</p>
-
-        <div class="thankyou__summary">
-            <p class="thankyou__summary-title">Submission Summary</p>
-            <div class="thankyou__summary-details">
-                <div class="thankyou__summary-item">
-                    <p class="thankyou__summary-label">Confirmation Number</p>
-                    <p class="thankyou__summary-value">GD-01-2015</p>
-                </div>
-                <div class="thankyou__summary-item">
-                    <p class="thankyou__summary-label">Date & Time</p>
-                    <p id="pickupDate" class="thankyou__summary-value">JULY 31, 2025 * 10:23 AM</p>
-                </div>
-                <div class="thankyou__summary-item">
-                    <p class="thankyou__summary-label">Booking Type</p>
-                    <p class="thankyou__summary-value">Short</p>
-                </div>
-            </div>
-        </div>
-
-        <p class="thankyou__next-title">What happens next</p>
-        <div class="thankyou__steps">
-            <div class="thankyou__step">
-                <div class="thankyou__step-icon-wrap">
-                    <img src="image/thankyouEmail.svg" alt="Email Icon" class="thankyou__step-icon" />
-                </div>
-                <p class="thankyou__step-title">Email Confirmation</p>
-                <p class="thankyou__step-text">We've sent a confirmation email to your registered email address</p>
-            </div>
-            <div class="thankyou__step">
-                <div class="thankyou__step-icon-wrap">
-                    <img src="image/thankyouClock.svg" alt="Processing Icon" class="thankyou__step-icon" />
-                </div>
-                <p class="thankyou__step-title">Processing</p>
-                <p class="thankyou__step-text">Your request is being processed. This typically takes 1-5 hour.</p>
-            </div>
-            <div class="thankyou__step">
-                <div class="thankyou__step-icon-wrap">
-                    <img src="image/thankyouBox.svg" alt="Completion Icon" class="thankyou__step-icon" />
-                </div>
-                <p class="thankyou__step-title">Completion</p>
-                <p class="thankyou__step-text">Once processed, you will receive a notification with next steps.</p>
-            </div>
-        </div>
-
-        <a href="/">
-            <div class="thankyou__home-btn">
-                <p class="return__link">Return to Home</p>
-            </div>
+  <!-- Header -->
+  <header class="header">
+    <div class="nav-wrapper">
+      <div class="nav-section logo-section">
+        <a href="/" aria-label="GO Drive Home">
+          <div class="logo">
+            <img loading="lazy" src="/image/logo1.png" alt="GO Drive Logo">
+          </div>
         </a>
-    </div>
-    <script>
-        document.getElementById('pickupDate').textContent = (localStorage.getItem('pickupDate') || '') + " * " + (localStorage.getItem('pickupTime') || '');
-    </script>
-</body>
+      </div>
 
+      <nav id="mobile-navigation" class="nav-mobile-menu" aria-label="Mobile navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/vehicles" class="nav-link">Fleet</a>
+        <a href="/#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-section nav-links-section">
+        <nav class="nav-desktop" aria-label="Main navigation">
+          <a href="/" class="nav-link">Home</a>
+          <a href="/#about" class="nav-link">About</a>
+          <a href="/#services" class="nav-link">Services</a>
+          <a href="/#fleet" class="nav-link">Fleet</a>
+          <a href="/#contact" class="nav-link">Contact</a>
+        </nav>
+      </div>
+
+      <div class="nav-section book-section">
+        <a href="/vehicles" class="btn-book-now">
+          <span>Browse Fleet</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-navigation">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="ty-page">
+    <!-- Dark Editorial Hero -->
+    <section class="ty-hero">
+      <div class="ty-container">
+        <div class="bk-steps" aria-label="Booking progress">
+          <span class="bk-step bk-step--done">1. Vehicle</span>
+          <span class="bk-step-sep">→</span>
+          <span class="bk-step bk-step--done">2. Details &amp; Review</span>
+          <span class="bk-step-sep">→</span>
+          <span class="bk-step bk-step--active">3. Confirmation</span>
+        </div>
+
+        <p class="ty-hero__eyebrow">24/7 Dispatch • Addis Ababa &amp; Regional</p>
+        <h1 class="ty-hero__title">Thank you, <span id="customerName">Valued Client</span>.</h1>
+        <p class="ty-hero__sub">
+          Your booking request has been logged and a confirmation copy was sent to <strong id="customerEmail" style="color:#FFFFFF;">your email</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Overlapping Confirmation Card -->
+    <div class="ty-container">
+      <div class="ty-card">
+        <div class="ty-card__top">
+          <span class="ty-status">✓ Request Received</span>
+          <span id="bookingRef" class="ty-ref">Ref: Pending</span>
+        </div>
+
+        <div class="ty-grid">
+          <div class="ty-cell">
+            <span>Vehicle</span>
+            <strong id="summaryCar">Toyota Yaris</strong>
+          </div>
+          <div class="ty-cell">
+            <span>Service Option</span>
+            <strong id="summaryService">Self-Driven Rental</strong>
+          </div>
+          <div class="ty-cell">
+            <span>Pickup Date &amp; Time</span>
+            <strong id="summaryPickup">—</strong>
+          </div>
+          <div class="ty-cell">
+            <span>Return Date &amp; Time</span>
+            <strong id="summaryReturn">—</strong>
+          </div>
+          <div class="ty-cell">
+            <span>Phone</span>
+            <strong id="summaryPhone">—</strong>
+          </div>
+          <div class="ty-cell ty-cell--highlight">
+            <span>Estimated Total</span>
+            <strong id="summaryTotal">—</strong>
+          </div>
+        </div>
+
+        <div class="ty-actions">
+          <a id="whatsappConfirmBtn" href="https://wa.me/251911130416" target="_blank" rel="noopener noreferrer" class="ty-btn ty-btn--whatsapp">
+            <span>Confirm on WhatsApp</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="/vehicles" class="ty-btn ty-btn--primary">Book Another Vehicle</a>
+          <a href="/" class="ty-btn ty-btn--ghost">Back to Home</a>
+        </div>
+
+        <p class="ty-dispatch">
+          <strong>24/7 Dispatch:</strong> +251 911 130 416 / +251 713 440 416<br>
+          <strong>Head Office:</strong> Hayahulet Wuhalimat, NB Building, 7th Floor, Addis Ababa.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div class="social-icons">
+          <a href="#" class="social-icon" aria-label="Facebook">Facebook</a>
+          <a href="#" class="social-icon" aria-label="Instagram">Instagram</a>
+        </div>
+        <div class="copyright">
+          <p>© 2026–2027 Go Drive Car Rent &amp; General Trade. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem('lastBookingConfirmation') || '{}') || {};
+      } catch (_) {
+        saved = {};
+      }
+
+      const ref = params.get('ref') || saved.reference || 'GD-DISPATCH';
+
+      document.getElementById('bookingRef').textContent = `Ref: ${ref}`;
+      if (saved.name) document.getElementById('customerName').textContent = saved.name;
+      if (saved.email) document.getElementById('customerEmail').textContent = saved.email;
+      if (saved.car) document.getElementById('summaryCar').textContent = saved.car;
+      if (saved.serviceType) document.getElementById('summaryService').textContent = saved.serviceType;
+      if (saved.pickupDate) {
+        document.getElementById('summaryPickup').textContent =
+          saved.pickupTime ? `${saved.pickupDate} · ${saved.pickupTime}` : saved.pickupDate;
+      }
+      if (saved.returnDate) {
+        document.getElementById('summaryReturn').textContent =
+          saved.returnTime ? `${saved.returnDate} · ${saved.returnTime}` : saved.returnDate;
+      }
+      if (saved.phone) document.getElementById('summaryPhone').textContent = saved.phone;
+      if (saved.estimatedTotal) document.getElementById('summaryTotal').textContent = saved.estimatedTotal;
+
+      const waText = encodeURIComponent(
+        `Hello GO Drive, I just submitted booking ${ref}` +
+        (saved.car ? ` for ${saved.car}` : '') +
+        (saved.pickupDate ? ` (${saved.pickupDate} to ${saved.returnDate || ''})` : '') +
+        (saved.name ? ` under ${saved.name}` : '') +
+        '.'
+      );
+      document.getElementById('whatsappConfirmBtn').href = `https://wa.me/251911130416?text=${waText}`;
+
+      // Clear localStorage after rendering
+      localStorage.removeItem('goDriveBooking');
+      localStorage.removeItem('selectedCar');
+      localStorage.removeItem('lastBookingConfirmation');
+    });
+  </script>
+</body>
 </html>

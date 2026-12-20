@@ -1,287 +1,514 @@
-.booking {
-    padding-inline: 7rem;
-    background-color: white;
+/* =========================================================
+   GO DRIVE — BOOKING CHECKOUT (/booking)
+   ========================================================= */
+
+.bk-page {
+  background: #F4F6F9;
+  padding-bottom: 96px;
 }
 
-.booking__title {
-    font-family: 'Inter';
-    font-weight: 700;
-    font-size: 1.87rem;
-    padding-top: 4rem;
-    padding-bottom: 2rem;
+.bk-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
-.booking {
-    flex-direction: column;
+/* Dark Hero */
+.bk-hero {
+  background: radial-gradient(circle at 85% 20%, rgba(250, 204, 21, 0.14), transparent 40%),
+              linear-gradient(135deg, #071224 0%, #0A192F 60%, #102544 100%);
+  color: #FFFFFF;
+  padding: 48px 0 84px;
 }
 
-.booking .booking__content {
-    margin-top: 0;
+.bk-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
 }
 
-.booking__content {
-    gap: 2rem;
-    flex-grow: 1;
+.bk-step {
+  color: #94A3B8;
 }
 
-.booking__section {
-    border: 1px solid #E5E7EB;
-    background-color: white;
-    border-radius: .5rem;
-    padding: 1.52rem;
-    margin-bottom: 2rem;
-    width: 50rem;
+.bk-step--done {
+  color: #E2E8F0;
 }
 
-.section__title {
-    font-family: 'Inter';
-    font-weight: 600;
-    font-size: 1.25rem;
-    text-align: left;
-    padding-bottom: .1rem;
+.bk-step--active {
+  color: #0A192F;
+  background: #FACC15;
+  padding: 4px 12px;
+  border-radius: 999px;
 }
 
-.vehicle__container {
-    gap: .5rem;
+.bk-step-sep {
+  color: #475569;
 }
 
-.vehicle__image {
-    width: 16rem;
+.bk-hero__title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
 }
 
-.vehicle__info {
-    margin-top: .9rem;
-    margin-left: .5rem;
-    flex-grow: 1;
+.bk-hero__sub {
+  margin: 10px 0 0;
+  max-width: 560px;
+  color: #CBD5E1;
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
-.vehicle__name__price {
-    justify-content: space-between;
-    margin-bottom: .5rem;
+/* Two-Column Grid overlapping hero */
+.bk-layout {
+  margin-top: -42px;
+  display: grid;
+  grid-template-columns: 1fr 370px;
+  gap: 24px;
+  align-items: start;
 }
 
-.vehicle__name {
-    font-family: 'Inter';
-    font-weight: 600;
-    font-size: 1.12rem;
+.bk-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.vehicle__price {
-    font-family: 'Inter';
-    font-weight: 600;
-    font-size: 1.25rem;
+/* Cards */
+.bk-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 10px 30px -18px rgba(10, 25, 47, 0.14);
 }
 
-.vehicle__price__per {
-    font-family: 'Inter';
-    font-weight: 400;
-    font-size: .87rem;
-    color: #6B7280;
-    margin-block: auto;
+.bk-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
 }
 
-.vehicle__stats {
-    font-family: 'Inter';
-    font-weight: 400;
-    font-size: .87rem;
-    color: #4B5563;
-    gap: 1rem;
-    margin-bottom: .5rem;
+.bk-card__title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #0A192F;
 }
 
-.vehicle__stat {
-    gap: .25rem;
+.bk-switcher {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #0A192F;
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
 }
 
-.vehicle__features {
-    font-family: 'Inter';
-    font-weight: 400;
-    font-size: .75rem;
-    gap: .5rem;
-    margin-bottom: .5rem;
+.bk-edit-link {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0A192F;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.vehicle__driver,
+/* Vehicle Block */
+.bk-vehicle {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 22px;
+  align-items: center;
+}
+
+.bk-vehicle__stage {
+  position: relative;
+  background: linear-gradient(180deg, #F8FAFC 0%, #EEF2F6 100%);
+  border-radius: 14px;
+  padding: 16px;
+  height: 164px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bk-vehicle__stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bk-vehicle__pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(10, 25, 47, 0.9);
+  color: #FACC15;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+
+.bk-vehicle__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.bk-vehicle__name {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0A192F;
+}
+
+.bk-vehicle__rate {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.bk-vehicle__amount {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0A192F;
+}
+
+.bk-vehicle__per {
+  font-size: 0.8rem;
+  color: #64748B;
+}
+
+.bk-vehicle__specs {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.bk-spec {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.bk-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.bk-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
 .vehicle__feature {
-    padding: .25rem .5rem;
-    background-color: #F9FAFB;
-    color: black;
-    border-radius: .25rem;
-    width: fit-content;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #0A192F;
+  background: #F1F5F9;
+  padding: 5px 11px;
+  border-radius: 999px;
 }
 
-.vehicle__driver {
-    font-family: 'Inter';
-    font-weight: 800;
-    font-size: .75rem;
+.bk-driver-mode {
+  margin: 12px 0 0;
+  font-size: 0.84rem;
+  color: #64748B;
+  font-weight: 500;
 }
 
-.rental-period__container {
-    justify-content: space-between;
-    margin-top: 1rem;
-    flex-grow: 1;
+/* Schedule & Location */
+.bk-schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
 }
 
-.rental-period__label {
-    font-family: 'Inter';
-    font-weight: 500;
-    font-size: 1rem;
-    margin-bottom: 1.5rem;
+.bk-schedule-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.rental-period__item {
-    font-family: 'Inter';
-    font-weight: 400;
-    font-size: 1rem;
-    color: #1F2937;
-    gap: .5rem;
-    margin-bottom: .5rem;
+.bk-schedule-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748B;
 }
 
-.rental-period__icon {
-    width: 1rem;
+.bk-schedule-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: #0F172A;
 }
 
-.location__container {
-    margin-top: 1rem;
-    gap: .5rem;
+.bk-location {
+  margin-top: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
 }
 
-.location__icon {
-    margin-bottom: auto;
+.bk-location__icon {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
 }
 
-.location__info {
-    padding: 0;
+.bk-location strong {
+  display: block;
+  font-size: 0.94rem;
+  color: #0A192F;
 }
 
-.location__name,
-.location__address {
-    font-family: 'Inter';
-    font-weight: 500;
-    font-size: 1rem;
+.bk-location p {
+  margin: 2px 0 0;
+  font-size: 0.86rem;
+  color: #475569;
 }
 
-.location__address {
-    font-weight: 400;
-    color: #4B5563;
+/* Form */
+.bk-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.summary__items {
-    margin-top: 1.1rem;
+.bk-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
 }
 
-.summary__item,
-.summary__total {
-    justify-content: space-between;
+.bk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.summary__item {
-    margin-bottom: .75rem;
+.bk-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0A192F;
 }
 
-.summary__label,
-.summary__value {
-    font-family: 'Inter';
-    font-weight: 400;
-    font-size: 1rem;
+.bk-input-wrap {
+  position: relative;
 }
 
-.summary__label {
-    color: #4B5563;
+.bk-input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  opacity: 0.65;
+  pointer-events: none;
 }
 
-.summary__total {
-    padding-top: .8rem;
-    border-top: 1px solid #E5E7EB;
-    font-family: 'Inter';
-    font-weight: 600;
-    font-size: 1rem;
+.bk-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-family: inherit;
+  font-size: 0.94rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.summary__cta {
-    background-color: black;
-    color: white;
-    padding-block: .75rem;
-    width: 100%;
-    text-align: center;
-    border-radius: .4rem;
-    margin-top: 3.5rem;
+.bk-input--icon {
+  padding-left: 40px;
 }
 
-.summary__terms {
-    margin-top: 1.25rem;
-    font-family: 'Inter';
-    font-weight: 400;
-    font-size: .87rem;
-    color: #4B5563;
-    width: 45ch;
+.bk-input:focus {
+  outline: none;
+  border-color: #0A192F;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.3);
 }
 
-.summary__terms-link {
-    color: #EAB308;
-    margin-bottom: .8rem;
+.bk-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #64748B;
 }
 
-.booking__form .section__title {
-    font-weight: 700;
-    font-size: .87rem;
-    color: #48494B;
-    margin-bottom: 1.4rem;
+/* Sticky Summary */
+.bk-sidebar {
+  position: sticky;
+  top: 92px;
 }
 
-.form__group {
-    position: relative;
-    width: fit-content;
+.bk-summary {
+  background: #0A192F;
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 24px 48px -20px rgba(10, 25, 47, 0.4);
 }
 
-.form__group>.form__input {
-    border: 1px solid #DADADA;
-    background-color: white;
-    margin-bottom: 1.4rem;
-    border-radius: .4rem;
+.bk-summary__title {
+  margin: 0 0 18px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #FFFFFF;
 }
 
-.form__group>.form__input::placeholder {
-    font-family: 'Inter';
-    font-weight: 400;
-    font-size: .87rem;
+.bk-summary__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.form__icon {
-    position: absolute;
-    right: 1.1rem;
-    top: 18%;
+.bk-summary__line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.92rem;
+  color: #CBD5E1;
 }
 
-.form__note {
-    font-family: 'Inter';
-    font-weight: 400;
-    font-size: 1rem;
-    color: #6B7280;
-    gap: .2rem;
+.bk-summary__line strong {
+  color: #FFFFFF;
+  font-weight: 700;
 }
 
-.form__note .hash {
-    font-weight: 700;
-    color: #806B6B;
+.bk-summary__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 18px 0 22px;
 }
 
-@media (max-width: 768px) {
-    .booking {
-        padding-inline: 1.5rem;
-    }
+.bk-summary__total span {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #E2E8F0;
+}
 
-    .booking__content {
-        flex-direction: column-reverse;
-    }
+.bk-summary__total strong {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #FACC15;
+}
 
-    .vehicle__container,
-    .rental-period__container {
-        flex-direction: column;
-    }
+.bk-cta {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 20px;
+  background: #FACC15;
+  color: #0A192F;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
 
-    .booking__section {
-        width: 100%;
-    }
+.bk-cta:hover:not(:disabled) {
+  background: #FDE047;
+  transform: translateY(-2px);
+}
+
+.bk-cta:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.bk-summary__terms {
+  margin: 14px 0 0;
+  font-size: 0.78rem;
+  color: #94A3B8;
+  text-align: center;
+}
+
+.bk-summary__terms a {
+  color: #FACC15;
+  text-decoration: underline;
+}
+
+.bk-trust {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #CBD5E1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .bk-layout {
+    grid-template-columns: 1fr;
+  }
+  .bk-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .bk-vehicle {
+    grid-template-columns: 1fr;
+  }
+  .bk-schedule-grid,
+  .bk-field-row {
+    grid-template-columns: 1fr;
+  }
 }

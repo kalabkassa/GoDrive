@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A192F">
+  <title>Complete Your Booking | GO Drive Car Rent</title>
+
+  <link rel="stylesheet" href="/styles/style.css">
+  <link rel="stylesheet" href="/styles/booking.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/251911130416" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" aria-hidden="true">
+      <path d="M476.9 161.1C435 119.1 379.2 96 319.9 96C197.5 96 97.9 195.6 97.9 318C97.9 357.1 108.1 395.3 127.5 429L96 544L213.7 513.1C246.1 530.8 282.6 540.1 319.8 540.1L319.9 540.1C442.2 540.1 544 440.5 544 318.1C544 258.8 518.8 203.1 476.9 161.1zM319.9 502.7C286.7 502.7 254.2 493.8 225.9 477L219.2 473L149.4 491.3L168 423.2L163.6 416.2C145.1 386.8 135.4 352.9 135.4 318C135.4 216.3 218.2 133.5 320 133.5C369.3 133.5 415.6 152.7 450.4 187.6C485.2 222.5 506.6 268.8 506.5 318.1C506.5 419.9 421.6 502.7 319.9 502.7zM421.1 364.5C415.6 361.7 388.3 348.3 383.2 346.5C378.1 344.6 374.4 343.7 370.7 349.3C367 354.9 356.4 367.3 353.1 371.1C349.9 374.8 346.6 375.3 341.1 372.5C308.5 356.2 287.1 343.4 265.6 306.5C259.9 296.7 271.3 297.4 281.9 276.2C283.7 272.5 282.8 269.3 281.4 266.5C280 263.7 268.9 236.4 264.3 225.3C259.8 214.5 255.2 216 251.8 215.8C248.6 215.6 244.9 215.6 241.2 215.6C237.5 215.6 231.5 217 226.4 222.5C221.3 228.1 207 241.5 207 268.8C207 296.1 226.9 322.5 229.6 326.2C232.4 329.9 268.7 385.9 324.4 410C359.6 425.2 373.4 426.5 391 423.9C401.7 422.3 423.8 410.5 428.4 397.5C433 384.5 433 373.4 431.6 371.1C430.3 368.6 426.6 367.2 421.1 364.5z" />
+    </svg>
+  </a>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="nav-wrapper">
+      <div class="nav-section logo-section">
+        <a href="/" aria-label="GO Drive Home">
+          <div class="logo">
+            <img loading="lazy" src="/image/logo1.png" alt="GO Drive Car Rent Logo">
+          </div>
+        </a>
+      </div>
+
+      <nav id="mobile-navigation" class="nav-mobile-menu" aria-label="Mobile navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#about" class="nav-link">About</a>
+        <a href="/#services" class="nav-link">Services</a>
+        <a href="/#fleet" class="nav-link">Fleet</a>
+        <a href="/#contact" class="nav-link">Contact</a>
+        <a href="/vehicles" class="btn-book-now">Change Vehicle</a>
+      </nav>
+
+      <div class="nav-section nav-links-section">
+        <nav class="nav-desktop" aria-label="Main navigation">
+          <a href="/" class="nav-link">Home</a>
+          <a href="/#about" class="nav-link">About</a>
+          <a href="/#services" class="nav-link">Services</a>
+          <a href="/#fleet" class="nav-link">Fleet</a>
+          <a href="/#contact" class="nav-link">Contact</a>
+        </nav>
+      </div>
+
+      <div class="nav-section book-section">
+        <a href="/vehicles" class="btn-book-now">
+          <span>Change Vehicle</span>
+        </a>
+        <a href="/files/brochure.pdf" class="btn-book-now" download>
+          <span>Brochure</span>
+        </a>
+      </div>
+
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-navigation">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="bk-page">
+    <!-- Dark Editorial Header -->
+    <section class="bk-hero">
+      <div class="bk-container">
+        <div class="bk-steps" aria-label="Booking progress">
+          <span class="bk-step bk-step--done">1. Vehicle</span>
+          <span class="bk-step-sep">→</span>
+          <span class="bk-step bk-step--active">2. Details &amp; Review</span>
+          <span class="bk-step-sep">→</span>
+          <span class="bk-step">3. Confirmation</span>
+        </div>
+        <h1 class="bk-hero__title">Complete Your Booking</h1>
+        <p class="bk-hero__sub">Review your vehicle, schedule, and service option. Our 24/7 dispatch team confirms every request right away.</p>
+      </div>
+    </section>
+
+    <div class="bk-container bk-layout">
+      <!-- LEFT COLUMN -->
+      <div class="bk-main">
+        <!-- Selected Vehicle Card -->
+        <section class="bk-card">
+          <div class="bk-card__head">
+            <h2 class="bk-card__title">Selected Vehicle</h2>
+            <label for="vehicleSwitcher" class="sr-only">Switch vehicle</label>
+            <select id="vehicleSwitcher" class="bk-switcher" aria-label="Switch vehicle">
+              <option value="economy">01 Compact &amp; Economy (Yaris)</option>
+              <option value="suv">02 Mid-Size &amp; Executive SUV</option>
+              <option value="offroad">03 4x4 Off-Road &amp; Pickups</option>
+              <option value="vans">04 Vans &amp; Minibuses</option>
+              <option value="luxury">05 Luxury &amp; Comfort</option>
+              <option value="ev">06 EV &amp; Hybrid</option>
+            </select>
+          </div>
+
+          <div class="bk-vehicle">
+            <div class="bk-vehicle__stage">
+              <span id="vehicleCategory" class="bk-vehicle__pill">01 • Compact &amp; Economy</span>
+              <img id="vehicleImage" src="/image/yaris.png" alt="Selected GO Drive vehicle">
+            </div>
+
+            <div class="bk-vehicle__details">
+              <div class="bk-vehicle__top">
+                <h3 id="vehicleName" class="bk-vehicle__name">Toyota Yaris</h3>
+                <div class="bk-vehicle__rate">
+                  <span id="vehiclePrice" class="bk-vehicle__amount">Br. 2,800</span>
+                  <span class="bk-vehicle__per">/ day</span>
+                </div>
+              </div>
+
+              <div class="bk-vehicle__specs">
+                <span class="bk-spec">
+                  <img src="/image/group.svg" alt="" class="bk-icon">
+                  <span id="vehicleSeats">4 Seats</span>
+                </span>
+                <span class="bk-spec">
+                  <img src="/image/wheel.svg" alt="" class="bk-icon">
+                  <span id="vehicleTransmission">Automatic</span>
+                </span>
+              </div>
+
+              <div id="vehicleFeatures" class="bk-features">
+                <p class="vehicle__feature">City Commuter</p>
+                <p class="vehicle__feature">Air Conditioning</p>
+                <p class="vehicle__feature">Bluetooth</p>
+              </div>
+
+              <p id="driverMode" class="bk-driver-mode">Self-Driven or Chauffeur Available</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Schedule & Location Card -->
+        <section class="bk-card">
+          <div class="bk-card__head">
+            <h2 class="bk-card__title">Schedule &amp; Dispatch Location</h2>
+          </div>
+
+          <div class="bk-schedule-grid">
+            <div class="bk-schedule-box">
+              <label for="pickupInput" class="bk-schedule-label">Pickup Date &amp; Time *</label>
+              <input id="pickupInput" type="datetime-local" class="bk-input" required>
+            </div>
+
+            <div class="bk-schedule-box">
+              <label for="returnInput" class="bk-schedule-label">Return Date &amp; Time *</label>
+              <input id="returnInput" type="datetime-local" class="bk-input" required>
+            </div>
+          </div>
+
+          <div class="bk-location">
+            <img src="/image/location.svg" alt="" class="bk-location__icon">
+            <div>
+              <strong id="locationName">GO Drive Head Office</strong>
+              <p id="locationAddress">Hayahulet Wuhalimat, NB Building, 7th Floor, Addis Ababa</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Customer Form Card -->
+        <section class="bk-card">
+          <div class="bk-card__head">
+            <h2 class="bk-card__title">Your Details &amp; Service Option</h2>
+          </div>
+
+          <form id="bookingCustomerForm" class="bk-form">
+            <div class="bk-field">
+              <label for="serviceType" class="bk-label">Mobility Service</label>
+              <select id="serviceType" class="bk-input">
+                <option value="self-drive" data-addon="0">Self-Driven Rental</option>
+                <option value="chauffeur" data-addon="1200">Executive Chauffeur (+Br. 1,200/day)</option>
+                <option value="airport" data-addon="1500">Bole Airport Meet &amp; Greet (+Br. 1,500)</option>
+                <option value="corporate" data-addon="0">Corporate / NGO Leasing Inquiry</option>
+              </select>
+            </div>
+
+            <div class="bk-field">
+              <label for="fullName" class="bk-label">Full Name *</label>
+              <div class="bk-input-wrap">
+                <img src="/image/user.svg" alt="" class="bk-input-icon">
+                <input id="fullName" type="text" placeholder="e.g. Abebe Kebede" class="bk-input bk-input--icon" required>
+              </div>
+            </div>
+
+            <div class="bk-field-row">
+              <div class="bk-field">
+                <label for="email" class="bk-label">Email Address *</label>
+                <div class="bk-input-wrap">
+                  <img src="/image/email.svg" alt="" class="bk-input-icon">
+                  <input id="email" type="email" placeholder="you@example.com" class="bk-input bk-input--icon" required>
+                </div>
+              </div>
+
+              <div class="bk-field">
+                <label for="phone" class="bk-label">Phone Number *</label>
+                <div class="bk-input-wrap">
+                  <img src="/image/phone.svg" alt="" class="bk-input-icon">
+                  <input id="phone" type="tel" placeholder="+251 9XX XXX XXX" class="bk-input bk-input--icon" required>
+                </div>
+              </div>
+            </div>
+
+            <p class="bk-note">
+              Include country code for international numbers. Confirmation is sent via email, phone, or WhatsApp.
+            </p>
+          </form>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: STICKY SUMMARY -->
+      <aside class="bk-sidebar">
+        <div class="bk-summary">
+          <h2 class="bk-summary__title">Price Summary</h2>
+
+          <div class="bk-summary__lines">
+            <div class="bk-summary__line">
+              <span id="rentalDaysLabel">Car Rental (1 day)</span>
+              <strong id="rentalSubtotal">Br. 2,800</strong>
+            </div>
+            <div class="bk-summary__line">
+              <span id="serviceAddonLabel">Chauffeur / Service Add-on</span>
+              <strong id="serviceAddonValue">Br. 0</strong>
+            </div>
+            <div class="bk-summary__line">
+              <span>VAT &amp; Fees (15%)</span>
+              <strong id="taxFees">Br. 420</strong>
+            </div>
+          </div>
+
+          <div class="bk-summary__total">
+            <span>Estimated Total</span>
+            <strong id="bookingTotal">Br. 3,220</strong>
+          </div>
+
+          <button type="submit" form="bookingCustomerForm" id="nextPage" class="bk-cta">
+            <span class="summary__cta-text">Complete Booking</span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <p class="bk-summary__terms">
+            By completing this booking, you agree to our
+            <a href="#">Terms &amp; Conditions</a>.
+          </p>
+
+          <div class="bk-trust">
+            <span>24/7 Dispatch</span>
+            <span>No Hidden Fees</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div class="social-icons">
+          <a href="#" class="social-icon" aria-label="Facebook">Facebook</a>
+          <a href="#" class="social-icon" aria-label="Instagram">Instagram</a>
+        </div>
+        <div class="copyright">
+          <p>© 2026–2027 Go Drive Car Rent &amp; General Trade. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/scripts/booking.js" defer></script>
+  <script src="/scripts/newletterSub.js" defer></script>
+</body>
+</html>
