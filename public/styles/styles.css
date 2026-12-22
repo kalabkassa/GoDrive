@@ -182,7 +182,7 @@ a:hover {
 
 /* Buttons */
 .btn-book-now {
-    background: #000;
+    background: linear-gradient(180deg, #0b162c 0%, #112240 100%);
     color: white;
     padding: 0.4rem 1.2rem;
     border: none;
@@ -217,7 +217,7 @@ a:hover {
 
 .btn-continue {
     width: 100%;
-    background: black;
+    background: linear-gradient(180deg, #0b162c 0%, #112240 100%);
     color: white;
     padding: 0.75rem;
     border: none;
@@ -238,7 +238,7 @@ a:hover {
 }
 
 .btn-contact {
-    background: black;
+    background: linear-gradient(180deg, #0b162c 0%, #112240 100%);
     color: white;
     padding: 0.5rem 1.5rem;
     border: none;
@@ -707,7 +707,7 @@ a:hover {
 
 .customers-scroll-track {
     display: flex;
-    animation: scroll 30s linear infinite;
+    animation: scroll 35s linear infinite;
     width: max-content;
 }
 
@@ -721,7 +721,7 @@ a:hover {
 }
 
 .customer-logo img {
-    max-width: 9.5rem;
+    max-width: 10rem;
     transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease;
 }
 
